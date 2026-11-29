@@ -39,7 +39,8 @@ need to be committed.
 
 ## 🛠️ Steps
 
-Make sure this week’s packages are installed (quick if they already are), then copy the notes template:
+Make sure this week’s packages are installed (quick if they already are), then copy the notes template.
+If you set up with `scripts/pip_fallback.sh`, skip the `uv sync` line: they’re already installed.
 
 ```bash
 uv sync --all-groups

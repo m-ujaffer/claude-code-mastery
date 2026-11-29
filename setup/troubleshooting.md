@@ -4,18 +4,34 @@ Start with `uv run labcheck doctor`. It checks most of the things below.
 
 ## `Failed to download …` / `operation timed out` during `uv sync` or `uv run` {#download-timeout}
 
-The Codespace couldn't reach PyPI (`files.pythonhosted.org`) in time. This is almost always temporary.
+`client error (Connect) … operation timed out` means uv couldn't open a connection to PyPI
+(`files.pythonhosted.org`). In some Codespaces this happens **only with uv**: `curl` and `pip` connect fine,
+because uv uses its own built-in TLS code rather than the system's OpenSSL. A longer `UV_HTTP_TIMEOUT` doesn't
+help with this, because it only covers slow transfers, not connecting.
 
-1. Wait a minute, then retry with a longer timeout:
-   ```bash
-   UV_HTTP_TIMEOUT=120 uv sync
-   uv run labcheck doctor
-   ```
-2. Still failing? Re-run the full setup. It retries each step three times:
-   ```bash
-   bash .devcontainer/post-create.sh
-   ```
-3. Last resort: stop and restart the Codespace (Codespaces menu → *Stop current codespace*), then try again.
+**The fix that works:** install the course environment with pip instead. It installs exactly the versions in
+`uv.lock`, with hash checking:
+```bash
+bash scripts/pip_fallback.sh
+export UV_NO_SYNC=1
+uv run labcheck doctor
+```
+`UV_NO_SYNC=1` makes `uv run` use that environment instead of trying to download again. The script adds it to
+`~/.bashrc`, so new terminals get it automatically. If the course's `uv.lock` changes later, run the script again.
+
+The Codespace setup (`post-create.sh`) does this for you automatically when uv's downloads fail.
+
+**Not sure which problem you have?** This check is free and changes nothing:
+```bash
+bash scripts/netcheck.sh
+```
+It tests IPv4, IPv6 and a real uv download, then prints one verdict with its fix:
+
+| Verdict | Fix |
+|---|---|
+| The network works, but uv's own downloads time out | `bash scripts/pip_fallback.sh` (above) |
+| Everything works now (it was a temporary failure) | `UV_CONCURRENT_DOWNLOADS=4 UV_HTTP_RETRIES=6 uv sync --all-groups` |
+| No connection at all | Stop and restart the Codespace. If that fails, push your branch and create a new Codespace, which usually lands on another host. Check githubstatus.com. |
 
 **What gets installed when:** a plain `uv sync` or `uv run` installs only the core course packages. The larger
 Week 4 (MCP) and Week 6 (Claude Agent SDK) packages come from:
@@ -23,7 +39,8 @@ Week 4 (MCP) and Week 6 (Claude Agent SDK) packages come from:
 uv sync --all-groups
 ```
 The setup script runs this for you. If it didn't finish, run it before Week 4. `uv sync` without `--all-groups`
-removes those packages again, so when you sync by hand, add `--all-groups`.
+removes those packages again, so when you sync by hand, add `--all-groups`. If you installed with
+`scripts/pip_fallback.sh`, the Week 4 and 6 packages are already included and you can skip `uv sync`.
 
 ## `claude: command not found` {#claude-not-found}
 

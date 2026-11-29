@@ -58,7 +58,8 @@ whole loop yourself.
 
 ## 🛠️ Steps
 
-Make sure the Agent SDK is installed (quick if it already is):
+Make sure the Agent SDK is installed (quick if it already is). If you set up with `scripts/pip_fallback.sh`,
+skip this: it’s already installed.
 
 ```bash
 uv sync --all-groups
