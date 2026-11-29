@@ -13,15 +13,19 @@ prompts close the gap between what's in your head and what's in the repo.
 
 ### Vague
 
-> fix the overdue thing
+```text
+fix the overdue thing
+```
 
 ### Precise
 
-> Fix TF-101 in @practice-app/ISSUES.md. The rule lives in `is_overdue` in
-> @practice-app/src/taskforge/services.py. First add failing tests to
-> practice-app/tests/test_services.py for "due today" and "done but past due", run them to
-> confirm they fail, then fix the function. Don't change its signature. Run `uv run pytest -q`
-> and show me the diff.
+```text
+Fix TF-101 in @practice-app/ISSUES.md. The rule lives in `is_overdue` in
+@practice-app/src/taskforge/services.py. First add failing tests to
+practice-app/tests/test_services.py for "due today" and "done but past due", run them to
+confirm they fail, then fix the function. Don't change its signature. Run `uv run pytest -q`
+and show me the diff.
+```
 
 The precise version is usually **cheaper** as well as better. Claude spends fewer turns
 exploring and guessing.

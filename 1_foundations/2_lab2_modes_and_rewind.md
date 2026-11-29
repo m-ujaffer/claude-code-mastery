@@ -41,15 +41,19 @@ Start `claude` from the repo root.
 
 **1. Plan mode.** Press `Shift+Tab` until you see **plan mode**. Then:
 
-> Plan how you'd add a GET /version endpoint to @practice-app/src/taskforge/main.py that
-> returns {"version": ...}. Don't implement it.
+```text
+Plan how you'd add a GET /version endpoint to @practice-app/src/taskforge/main.py that
+returns {"version": ...}. Don't implement it.
+```
 
 Notice that it can read but proposes no edits. When it offers to proceed, **decline**.
 Write in your notes what plan mode is good for.
 
 **2. Default mode.** `Shift+Tab` back to default. Then:
 
-> Implement that /version endpoint now.
+```text
+Implement that /version endpoint now.
+```
 
 Approve the edit **once** (not "always"). Write down what the permission prompt offered you.
 
@@ -59,19 +63,31 @@ Approve the edit **once** (not "always"). Write down what the permission prompt 
 !uv run pytest -q
 ```
 
-The output is now part of the conversation. Ask: *"Did my change break anything?"*
+The output is now part of the conversation. Ask:
+
+```text
+Did my change break anything?
+```
 
 **4. Accept-edits mode.** `Shift+Tab` to accept edits, then:
 
-> Add a docstring to every function in @practice-app/src/taskforge/api/deps.py
+```text
+Add a docstring to every function in @practice-app/src/taskforge/api/deps.py
+```
 
 No prompt this time. When is that OK, and when is it not? Note it down.
 
 **5. Interrupt.** Ask:
 
-> Add type hints and docstrings to every file in practice-app/src/taskforge
+```text
+Add type hints and docstrings to every file in practice-app/src/taskforge
+```
 
-As soon as it starts editing the second file, press **Esc**. Tell it: *"Stop. Only do models.py."*
+As soon as it starts editing the second file, press **Esc**. Tell it:
+
+```text
+Stop. Only do models.py.
+```
 
 **6. Rewind.** Press **Esc Esc** (or type `/rewind`) and choose the checkpoint from **before step 2**.
 Choose to restore **code and conversation**. Then check:

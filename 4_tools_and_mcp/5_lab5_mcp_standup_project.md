@@ -33,8 +33,10 @@ This gives you **least privilege by construction**: the skill can read, but any 
 
 **1. Seed realistic data** (if your DB is sparse):
 
-> Using the taskforge MCP tools, create 8 realistic tasks across the two projects: mixed priorities,
-> some due in the past, some tagged "blocked". Then mark 3 of them done.
+```text
+Using the taskforge MCP tools, create 8 realistic tasks across the two projects: mixed priorities,
+some due in the past, some tagged "blocked". Then mark 3 of them done.
+```
 
 (This step uses the **write** tools. Notice they still ask for approval.)
 

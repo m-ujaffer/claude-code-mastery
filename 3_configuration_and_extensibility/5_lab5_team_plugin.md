@@ -38,11 +38,13 @@ plugins/taskforge-toolkit/
 
 **1. Scaffold.** In `claude`:
 
-> Create a Claude Code plugin at plugins/taskforge-toolkit. Copy (don't move) our tf-issue skill
-> (with checklist.md), the review-diff command, and the block-dangerous hook. The hook goes in
-> hooks/hooks.json, referencing the script via ${CLAUDE_PLUGIN_ROOT}. Write .claude-plugin/plugin.json
-> with name "taskforge-toolkit", a description, version 0.1.0 and an author. Add a README covering what's
-> inside, how to install it, and what each component does.
+```text
+Create a Claude Code plugin at plugins/taskforge-toolkit. Copy (don't move) our tf-issue skill
+(with checklist.md), the review-diff command, and the block-dangerous hook. The hook goes in
+hooks/hooks.json, referencing the script via ${CLAUDE_PLUGIN_ROOT}. Write .claude-plugin/plugin.json
+with name "taskforge-toolkit", a description, version 0.1.0 and an author. Add a README covering what's
+inside, how to install it, and what each component does.
+```
 
 Review every file. In particular, check that `hooks.json` has the top-level `"hooks"` key, and that the
 manifest name matches the folder name.

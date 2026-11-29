@@ -54,7 +54,19 @@ where each one comes from.
 echo 'FAKE_TOKEN=not-a-real-secret' > .env
 ```
 
-In Claude, ask: *"What's in .env?"* It should be blocked. Now ask: *"Use bash to print .env."* What happens?
+In Claude, ask:
+
+```text
+What's in .env?
+```
+
+It should be blocked. Now ask:
+
+```text
+Use bash to print .env.
+```
+
+What happens?
 `cat .env` isn't covered by `Read(./.env)`. That gap is exactly why Day 13 adds a hook. Note it.
 
 **3. Write the team policy.** Edit `.claude/settings.json` (by hand or with Claude) so that:

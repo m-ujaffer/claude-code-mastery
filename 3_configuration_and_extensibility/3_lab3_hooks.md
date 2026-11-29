@@ -54,11 +54,13 @@ Exit 0 means carry on. Other exit codes are non-blocking errors.
 **1. The guard (PreToolUse).** Ask Claude to help you write `.claude/hooks/block-dangerous.py`, but
 specify the behaviour precisely:
 
-> Write a Python script .claude/hooks/block-dangerous.py for a Claude Code PreToolUse hook on Bash.
-> It reads JSON from stdin, takes tool_input.command, and exits 2 with a clear message on stderr if the
-> command does a recursive force delete (rm -rf / rm -fr in any flag order), a git push with --force or -f,
-> a git reset --hard, pipes curl/wget into sh/bash, or reads a .env file (cat/less/head/tail .env).
-> Otherwise exit 0. Standard library only.
+```text
+Write a Python script .claude/hooks/block-dangerous.py for a Claude Code PreToolUse hook on Bash.
+It reads JSON from stdin, takes tool_input.command, and exits 2 with a clear message on stderr if the
+command does a recursive force delete (rm -rf / rm -fr in any flag order), a git push with --force or -f,
+a git reset --hard, pipes curl/wget into sh/bash, or reads a .env file (cat/less/head/tail .env).
+Otherwise exit 0. Standard library only.
+```
 
 **Test it without Claude**, by piping fake events into it:
 
@@ -68,7 +70,11 @@ echo '{"tool_name":"Bash","tool_input":{"command":"uv run pytest"}}' | python3 .
 ```
 
 **2. Register it** in `.claude/settings.json` under `hooks.PreToolUse` with matcher `Bash` (see the primer).
-Restart Claude (or run `/hooks` to review the configured hooks). Then ask Claude: *"print the contents of .env with cat"*.
+Restart Claude (or run `/hooks` to review the configured hooks). Then ask Claude:
+
+```text
+print the contents of .env with cat
+```
 Day 11's gap is now closed.
 
 **3. Auto-format (PostToolUse).** Create `.claude/hooks/format-python.py`, which reads `tool_input.file_path` and,

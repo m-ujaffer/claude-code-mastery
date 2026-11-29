@@ -17,10 +17,12 @@ cost and limits honestly.
 
 **1. Independent review with subagents.** `/clear`, then:
 
-> Use the code-reviewer subagent to review everything under capstone/ for correctness, security (prompt
-> injection from untrusted inputs, over-broad tools, secrets) and cost risks (missing caps, unbounded loops).
-> Then use the Explore subagent to check that the README's "How to run" actually works as written.
-> Summarise the findings as a prioritised list. Don't fix anything yet.
+```text
+Use the code-reviewer subagent to review everything under capstone/ for correctness, security (prompt
+injection from untrusted inputs, over-broad tools, secrets) and cost risks (missing caps, unbounded loops).
+Then use the Explore subagent to check that the README's "How to run" actually works as written.
+Summarise the findings as a prioritised list. Don't fix anything yet.
+```
 
 **2. Triage the findings** in `capstone/REVIEW.md`: for each one, choose **fix**, **accept (with reason)** or **won't fix**.
 

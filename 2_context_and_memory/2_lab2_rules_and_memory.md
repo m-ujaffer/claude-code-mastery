@@ -44,12 +44,16 @@ Is auto memory on?
 
 **2. Pick a rule to test.** Choose something testable and specific to tests. For example:
 
-> In tests, freeze time with `monkeypatch.setattr(clock, "today", ...)`; never use real dates.
-> Use the `client` and `project` fixtures from conftest.py. Name tests `test_<behaviour>`.
+```text
+In tests, freeze time with `monkeypatch.setattr(clock, "today", ...)`; never use real dates.
+Use the `client` and `project` fixtures from conftest.py. Name tests `test_<behaviour>`.
+```
 
 **3. Without the rule.** Make sure the rule is **not** in CLAUDE.md. `/clear`, then:
 
-> Add a test to practice-app/tests that a task due tomorrow is not overdue.
+```text
+Add a test to practice-app/tests that a task due tomorrow is not overdue.
+```
 
 Record what it did under **result without rule**. Then undo it (`/rewind` or `git restore practice-app`).
 

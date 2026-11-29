@@ -30,19 +30,32 @@ Read **TF-104** in [ISSUES.md](../practice-app/ISSUES.md). Note the "separate ta
 
 **1. Enter plan mode.** `/clear`, then `Shift+Tab` to **plan mode**.
 
-**2. Explore and plan.**
+**2. Explore and plan.** In Claude:
 
-> Plan TF-104 (tags) from @practice-app/ISSUES.md. Investigate the schema, repository, models,
-> services and API first. The plan must cover: the task_tags table, normalisation (where it
-> lives and why), how list filtering by tag works in SQL, how PATCH replaces tags, the changes to
-> the Task response model, and the exact tests you'll write first. List the files you'll touch.
+```text
+Plan TF-104 (tags) from @practice-app/ISSUES.md. Investigate the schema, repository, models,
+services and API first. The plan must cover: the task_tags table, normalisation (where it
+lives and why), how list filtering by tag works in SQL, how PATCH replaces tags, the changes to
+the Task response model, and the exact tests you'll write first. List the files you'll touch.
+```
 
 **3. Challenge it.** Ask at least two of these (or your own):
 
-> - What happens to tags when a task is deleted?
-> - Why normalise in the Pydantic model rather than the repository (or vice versa)?
-> - How does `to_task` get tags without an N+1 query problem, and does it matter at this scale?
-> - What's the migration story for an existing dev database?
+```text
+What happens to tags when a task is deleted?
+```
+
+```text
+Why normalise in the Pydantic model rather than the repository (or vice versa)?
+```
+
+```text
+How does `to_task` get tags without an N+1 query problem, and does it matter at this scale?
+```
+
+```text
+What's the migration story for an existing dev database?
+```
 
 Ask Claude to revise the plan based on the answers you agree with.
 

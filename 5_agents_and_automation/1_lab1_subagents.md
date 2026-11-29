@@ -49,15 +49,19 @@ cp notes/templates/w5d21-subagents.md notes/w5d21-subagents.md
 
 **1. Measure the baseline.** `/clear`, then:
 
-> Find every place in practice-app where dates or times are created or compared, and list
-> file:line with a one-line note on each. Do it yourself, without subagents.
+```text
+Find every place in practice-app where dates or times are created or compared, and list
+file:line with a one-line note on each. Do it yourself, without subagents.
+```
 
 Run `/context` and record the main context size under **main context before**. `/clear`.
 
-**2. Delegate the same task.**
+**2. Delegate the same task.** In Claude:
 
-> Use the Explore subagent to find every place in practice-app where dates or times are created
-> or compared. Return only file:line plus a one-line note for each.
+```text
+Use the Explore subagent to find every place in practice-app where dates or times are created
+or compared. Return only file:line plus a one-line note for each.
+```
 
 Run `/context`. Record **main context after**. What did the main session receive?
 
@@ -68,11 +72,13 @@ Run `/context`. Record **main context after**. What did the main session receive
 `Read, Grep, Glob, Edit, Write, Bash`, and a body that says: write pytest tests only under `practice-app/tests/`,
 follow the conventions in `.claude/rules/`, run them, and never change application code.
 
-**5. Use them together.**
+**5. Use them together.** In Claude:
 
-> Use the test-writer subagent to add tests for the uncovered lines in
-> practice-app/src/taskforge/repository.py (run coverage to find them). Then use the code-reviewer
-> subagent to review the resulting diff.
+```text
+Use the test-writer subagent to add tests for the uncovered lines in
+practice-app/src/taskforge/repository.py (run coverage to find them). Then use the code-reviewer
+subagent to review the resulting diff.
+```
 
 Was Haiku good enough for the tests? Did the reviewer find anything?
 

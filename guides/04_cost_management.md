@@ -14,6 +14,7 @@
 4. **Caps on scripted runs (Weeks 4–6).** Every `claude -p` call, Agent SDK run and CI job in
    this course sets `--max-turns` and `--max-budget-usd` (or `max_turns` / `max_budget_usd`).
 
+> [!NOTE]
 > The status line and `labcheck budget` are **estimates** from Claude Code. They don't include
 > `claude -p` or GitHub Actions runs. The Anthropic Console (via your admin) is the source of truth.
 

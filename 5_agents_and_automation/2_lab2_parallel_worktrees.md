@@ -74,8 +74,10 @@ git merge --no-ff "$me-tf-108"      # expect a conflict in list_tasks / api/task
 
 Resolve the conflict with Claude:
 
-> There's a merge conflict between TF-107 and TF-108. Resolve it so both features work. Keep the
-> export route before /{task_id}. Run the full test suite and the labcheck for w5d22.
+```text
+There's a merge conflict between TF-107 and TF-108. Resolve it so both features work. Keep the
+export route before /{task_id}. Run the full test suite and the labcheck for w5d22.
+```
 
 **6. Clean up.**
 

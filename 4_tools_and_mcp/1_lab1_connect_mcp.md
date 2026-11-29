@@ -62,10 +62,12 @@ feature: a cloned repo can't silently start processes). Approve it, then:
 - run `/mcp`, choose `git`, and look at its tools
 - run `/context`. How many tokens do the tool definitions cost?
 
-**3. Use it.**
+**3. Use it.** In Claude:
 
-> Using the git MCP tools (not Bash), summarise what changed in the last 5 commits and which
-> TaskForge issues they relate to.
+```text
+Using the git MCP tools (not Bash), summarise what changed in the last 5 commits and which
+TaskForge issues they relate to.
+```
 
 Watch for `mcp__git__...` tool calls. Approve them.
 

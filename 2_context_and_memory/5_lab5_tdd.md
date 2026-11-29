@@ -28,24 +28,30 @@ Read **TF-106** in [ISSUES.md](../practice-app/ISSUES.md). Note the exact JSON s
 
 **1. Red: tests only.** `/clear`, then:
 
-> TDD, red phase. Write tests ONLY (no application code) for TF-106 in a new file
-> practice-app/tests/test_stats.py: the exact JSON shape, all three statuses present when zero,
-> completion_rate rounding (1 of 3 → 0.33) and the empty project (0.0), overdue using TF-101 rules,
-> and 404 for a missing project. Run them and confirm they fail.
+```text
+TDD, red phase. Write tests ONLY (no application code) for TF-106 in a new file
+practice-app/tests/test_stats.py: the exact JSON shape, all three statuses present when zero,
+completion_rate rounding (1 of 3 → 0.33) and the empty project (0.0), overdue using TF-101 rules,
+and 404 for a missing project. Run them and confirm they fail.
+```
 
 Read the tests. **Do they match the spec exactly?** Fix anything that doesn't, yourself or with Claude,
 before going on. These tests *are* the spec now.
 
-**2. Green: code only.**
+**2. Green: code only.** In Claude:
 
-> Green phase. Make the tests pass without modifying any test file. Put the stats logic in
-> services.py (project_stats) and keep the endpoint thin.
+```text
+Green phase. Make the tests pass without modifying any test file. Put the stats logic in
+services.py (project_stats) and keep the endpoint thin.
+```
 
 If Claude asks to change a test, say no, unless the test itself is wrong.
 
-**3. Refactor.**
+**3. Refactor.** In Claude:
 
-> Refactor phase. Improve readability of project_stats without changing behaviour. Tests must stay green.
+```text
+Refactor phase. Improve readability of project_stats without changing behaviour. Tests must stay green.
+```
 
 **4. Measure coverage.**
 

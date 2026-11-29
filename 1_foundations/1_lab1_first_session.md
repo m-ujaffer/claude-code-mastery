@@ -38,6 +38,7 @@ git push -u origin firstname-lastname     # publishes it and sets up tracking
 
 From now on, `git push` with no arguments pushes to your branch.
 
+> [!IMPORTANT]
 > **Never push to `main`.** It's the course's starting point for everyone. Your work lives on your branch.
 > If you open a new Codespace later, run `git switch firstname-lastname` before you start.
 
@@ -58,26 +59,34 @@ account and working directory. Confirm it's using your **API key**.
 
 **4. Ask your first question.** Type:
 
-> What is in this repository? Give me a 5-bullet overview. Don't read more than you need.
+```text
+What is in this repository? Give me a 5-bullet overview. Don't read more than you need.
+```
 
 Watch the tool calls scroll by (`Read`, `Glob`, `Grep`, …). Notice which files it chose.
 
 **5. Narrow the question.** Now ask about the practice app specifically:
 
-> Explain the architecture of practice-app/src/taskforge. How does a request to
-> POST /tasks flow through main.py, api/tasks.py, repository.py and services.py?
+```text
+Explain the architecture of practice-app/src/taskforge. How does a request to
+POST /tasks flow through main.py, api/tasks.py, repository.py and services.py?
+```
 
 **6. Ask something you'd normally grep for:**
 
-> Where is "overdue" decided, and is there anything suspicious about how it's done?
+```text
+Where is "overdue" decided, and is there anything suspicious about how it's done?
+```
 
 (Don't fix anything yet! That's Day 3. Just notice what it finds.)
 
 **7. Your first file write.** Ask:
 
-> Write what you've told me into notes/taskforge-overview.md: purpose, the layers
-> (api, repository, services, clock, db, legacy), how a POST /tasks request flows,
-> and how to run the tests. Keep it under 60 lines.
+```text
+Write what you've told me into notes/taskforge-overview.md: purpose, the layers
+(api, repository, services, clock, db, legacy), how a POST /tasks request flows,
+and how to run the tests. Keep it under 60 lines.
+```
 
 Claude will ask permission to create the file. Read the proposed content, then approve it.
 

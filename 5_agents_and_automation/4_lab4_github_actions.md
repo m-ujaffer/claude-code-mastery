@@ -55,6 +55,7 @@ App and added an `ANTHROPIC_API_KEY` **Actions** secret, backed by a separate, s
 (see `setup/ADMIN-api-keys.md`). You don't need to do anything. In your own repos at work, you'd run
 `/install-github-app` inside `claude`, or follow the manual steps on the docs' *GitHub Actions* page.
 
+> [!IMPORTANT]
 > CI runs are shared across the cohort's CI budget. That's why the guards below aren't optional.
 
 **2. Write the workflow.** Ask Claude to create `.github/workflows/claude-review.yml` to this spec, then review it:

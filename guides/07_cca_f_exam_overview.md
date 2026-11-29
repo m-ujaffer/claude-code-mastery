@@ -1,5 +1,6 @@
 # Guide 07: The Claude Certified Architect – Foundations (CCA-F) exam
 
+> [!WARNING]
 > **Verify before you book.** These details came from Anthropic's announcements and public
 > exam-prep write-ups when the course was written (late 2026). Exam guides get revised, so
 > always check the **official exam guide** on Anthropic's site for the current version,

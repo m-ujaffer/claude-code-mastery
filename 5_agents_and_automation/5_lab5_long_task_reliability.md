@@ -38,26 +38,32 @@ cp notes/templates/HANDOFF.md notes/HANDOFF.md
 
 **1. Pin the behaviour first.** `/clear`, then:
 
-> Write characterisation tests in practice-app/tests/test_report_builder.py for
-> @practice-app/src/taskforge/legacy/report_builder.py. Build a fixture with a frozen clock and tasks covering:
-> done, in_progress, todo, overdue, high priority, no due date, and a title and project name containing & and <.
-> Assert the EXACT full output for text, md and html, plus an empty project and an unknown format.
-> Do not change report_builder.py. Run the tests. They must pass against the current code.
+```text
+Write characterisation tests in practice-app/tests/test_report_builder.py for
+@practice-app/src/taskforge/legacy/report_builder.py. Build a fixture with a frozen clock and tasks covering:
+done, in_progress, todo, overdue, high priority, no due date, and a title and project name containing & and <.
+Assert the EXACT full output for text, md and html, plus an empty project and an unknown format.
+Do not change report_builder.py. Run the tests. They must pass against the current code.
+```
 
 Commit: `test(legacy): characterise report builder output (TF-109)`.
 
 **2. Plan and write the handoff.** Plan mode:
 
-> Plan a refactor of report_builder.py into small functions (no function over 40 lines), with the counting
-> logic shared across formats. Behaviour must stay byte-identical. Break it into 3–4 steps, each ending with
-> the tests green and a commit. Write the plan into notes/HANDOFF.md under Goal / Next / Risks / How to verify.
+```text
+Plan a refactor of report_builder.py into small functions (no function over 40 lines), with the counting
+logic shared across formats. Behaviour must stay byte-identical. Break it into 3–4 steps, each ending with
+the tests green and a commit. Write the plan into notes/HANDOFF.md under Goal / Next / Risks / How to verify.
+```
 
 **3. Execute step 1 only.** Approve, let it do **one** step, run the tests, and commit. Update `HANDOFF.md`
 (move the step to **Done**).
 
 **4. Simulate losing the session.** `/exit`. Start a **new** `claude` session and say only:
 
-> Continue the task described in @notes/HANDOFF.md. Do the next step only, then update the handoff.
+```text
+Continue the task described in @notes/HANDOFF.md. Do the next step only, then update the handoff.
+```
 
 Did it pick up correctly with no other context? That's the test of a good handoff.
 

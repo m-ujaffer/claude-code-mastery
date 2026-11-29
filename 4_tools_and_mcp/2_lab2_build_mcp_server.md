@@ -52,11 +52,13 @@ becomes the description.
 
 **1. Plan the tool surface (plan mode).** `/clear`, then `Shift+Tab` to plan mode:
 
-> Design an MCP server for TaskForge at practice-app/src/taskforge/mcp_server.py using the Python MCP SDK
-> 2.x (`from mcp.server.mcpserver import MCPServer`). Propose at most 5 tools covering: listing projects,
-> finding tasks with filters (including overdue_only), creating a task, changing a task's status, and project
-> stats. For each, give the name, parameters, description text and return shape. Reuse repository.py,
-> services.py and models.TaskCreate. Errors must be ToolError messages that tell the model how to recover.
+```text
+Design an MCP server for TaskForge at practice-app/src/taskforge/mcp_server.py using the Python MCP SDK
+2.x (`from mcp.server.mcpserver import MCPServer`). Propose at most 5 tools covering: listing projects,
+finding tasks with filters (including overdue_only), creating a task, changing a task's status, and project
+stats. For each, give the name, parameters, description text and return shape. Reuse repository.py,
+services.py and models.TaskCreate. Errors must be ToolError messages that tell the model how to recover.
+```
 
 Challenge the design against the checklist above, then approve.
 
@@ -85,7 +87,9 @@ uv run python -m taskforge.seed      # demo data, if your DB is empty
 
 **5. Use it from Claude.** Restart `claude`, approve the server, then:
 
-> Using only the taskforge MCP tools, tell me which project is in the worst shape and why.
+```text
+Using only the taskforge MCP tools, tell me which project is in the worst shape and why.
+```
 
 Watch which tools it chooses. Did it use `project_stats`, or list every task? If it chose badly, **improve the
 descriptions**, not the prompt, and try again in a fresh session.

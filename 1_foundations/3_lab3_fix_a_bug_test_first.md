@@ -25,20 +25,24 @@ Read **TF-101** in [practice-app/ISSUES.md](../practice-app/ISSUES.md) now. Note
 
 Start `claude`. Run `/clear` if you're continuing an old session.
 
-**1. Reproduce first.**
+**1. Reproduce first.** In Claude:
 
-> Read TF-101 in @practice-app/ISSUES.md. Add regression tests to
-> @practice-app/tests/test_services.py that capture BOTH rules (due today → not overdue;
-> done but past due → not overdue). Run only those tests and show me that they fail.
-> Do not change any application code yet.
+```text
+Read TF-101 in @practice-app/ISSUES.md. Add regression tests to
+@practice-app/tests/test_services.py that capture BOTH rules (due today → not overdue;
+done but past due → not overdue). Run only those tests and show me that they fail.
+Do not change any application code yet.
+```
 
 Check that the new tests fail **for the right reason**: an assertion on `is_overdue`, not an
 import error.
 
-**2. Fix.**
+**2. Fix.** In Claude:
 
-> Now fix is_overdue in @practice-app/src/taskforge/services.py so the tests pass.
-> Keep the signature unchanged. Then run the full suite with `uv run pytest -q`.
+```text
+Now fix is_overdue in @practice-app/src/taskforge/services.py so the tests pass.
+Keep the signature unchanged. Then run the full suite with `uv run pytest -q`.
+```
 
 **3. Review the diff.** Before accepting anything else:
 
@@ -51,9 +55,11 @@ Check against [Guide 06](../guides/06_reviewing_ai_written_code.md):
 - Did it modify any *existing* test? (It shouldn't have needed to.)
 - Does the fix use `Status.DONE` / `"done"` consistently with the rest of the code?
 
-**4. Ask for a self-review.**
+**4. Ask for a self-review.** In Claude:
 
-> Review your own diff as a skeptical senior engineer. What edge cases could still be wrong?
+```text
+Review your own diff as a skeptical senior engineer. What edge cases could still be wrong?
+```
 
 Decide whether any of its points matter. Not every suggestion should be accepted.
 
@@ -65,7 +71,9 @@ Decide whether any of its points matter. Not every suggestion should be accepted
 
 **6. Commit** (still inside Claude, or in another terminal):
 
-> Commit this with a Conventional Commit message that mentions TF-101.
+```text
+Commit this with a Conventional Commit message that mentions TF-101.
+```
 
 Read the message before approving.
 

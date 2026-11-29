@@ -38,7 +38,9 @@ architecture "gotchas", and the definition of done.
 
 **1. Baseline (no memory).** Start `claude` and ask:
 
-> Add a test that a task's updated_at changes when it's patched. Run it.
+```text
+Add a test that a task's updated_at changes when it's patched. Run it.
+```
 
 Watch for two things: does it use `clock.now()` / freeze time, and does it run tests the right way
 (`uv run pytest`)? Then `/rewind` (or `git restore practice-app`) to undo, and `/clear`.

@@ -26,31 +26,40 @@ Read [Guide 02](../guides/02_git_and_github.md) if git isn't second nature yet.
 Read **TF-105** in [ISSUES.md](../practice-app/ISSUES.md). Make sure Days 6–8 are committed and pushed:
 `git status`, then `git push`. You should be on your personal branch (`git branch --show-current`).
 
+> [!IMPORTANT]
 > **Branches in the shared course repo.** Your personal branch (`jane-doe`) plays the role that `main` plays in a
 > normal team repo. Feature branches start from it and PRs merge back **into it**, never into `main`. Prefix
 > feature branches with your name (`jane-doe-tf-105`) so they don't clash with other learners'.
 
 **1. Branch.** Start `claude` (`/clear` if needed):
 
-> Create a branch named `<my current branch>-tf-105` (for example jane-doe-tf-105) from my current branch.
+```text
+Create a branch named `<my current branch>-tf-105` (for example jane-doe-tf-105) from my current branch.
+```
 
 **2. Implement test-first** (you know the drill):
 
-> Implement TF-105 from @practice-app/ISSUES.md. Tests first in practice-app/tests, including
-> "editing a done task doesn't change completed_at". Use clock.now(). Run the suite.
+```text
+Implement TF-105 from @practice-app/ISSUES.md. Tests first in practice-app/tests, including
+"editing a done task doesn't change completed_at". Use clock.now(). Run the suite.
+```
 
-**3. Commit in two logical commits.**
+**3. Commit in two logical commits.** In Claude:
 
-> Make two commits: first the failing tests (test: ...), then the implementation
-> (feat(tasks): ... (TF-105)). Use Conventional Commits.
+```text
+Make two commits: first the failing tests (test: ...), then the implementation
+(feat(tasks): ... (TF-105)). Use Conventional Commits.
+```
 
 Check with `!git log --oneline -5`. Are the messages accurate?
 
-**4. Push and open a PR.**
+**4. Push and open a PR.** In Claude:
 
-> Push the branch and open a pull request with gh **into my personal branch** (`--base jane-doe`, not main).
-> The description should summarise the change, list the acceptance criteria from TF-105 as a checklist,
-> and explain how it was tested.
+```text
+Push the branch and open a pull request with gh into my personal branch (`--base jane-doe`, not main).
+The description should summarise the change, list the acceptance criteria from TF-105 as a checklist,
+and explain how it was tested.
+```
 
 Open the PR in the browser (`!gh pr view --web`). The **tests** workflow in `.github/workflows/tests.yml`
 runs on it.
@@ -58,11 +67,15 @@ runs on it.
 **5. Make CI fail on purpose** to practise diagnosis. Add an unused import to `services.py`, commit and push.
 When CI goes red:
 
-> CI is failing on my PR. Use gh to read the failing job's logs, explain the cause, fix it, and push.
+```text
+CI is failing on my PR. Use gh to read the failing job's logs, explain the cause, fix it, and push.
+```
 
 **6. Merge** when green:
 
-> Squash-merge the PR with gh and delete the feature branch, then switch back to my personal branch and pull.
+```text
+Squash-merge the PR with gh and delete the feature branch, then switch back to my personal branch and pull.
+```
 
 (Squash-merging gives you one commit on your personal branch. The individual commits are still visible on the PR.)
 

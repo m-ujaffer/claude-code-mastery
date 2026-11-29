@@ -32,7 +32,9 @@ cp notes/templates/w3d14-plugins.md notes/w3d14-plugins.md
 
 **1. Try a built-in style.** In `claude`, run `/output-style` and pick **Learning**. Ask:
 
-> Add a `GET /projects/{id}/tasks?status=` filter reusing the repository function.
+```text
+Add a `GET /projects/{id}/tasks?status=` filter reusing the repository function.
+```
 
 Notice how it behaves differently: it may ask *you* to write parts. Switch back to **Default** afterwards.
 
@@ -54,8 +56,10 @@ Activate it, do a tiny change, and compare. Keep it or switch back. Your choice.
 
 **3. Improve the status line.** Ask Claude:
 
-> Extend @.claude/statusline.py to also show the current git branch (from `git branch --show-current`,
-> with a 1s timeout, omitted if it fails). Keep the output on one line and keep it fast.
+```text
+Extend @.claude/statusline.py to also show the current git branch (from `git branch --show-current`,
+with a 1s timeout, omitted if it fails). Keep the output on one line and keep it fast.
+```
 
 Restart `claude` and check the bottom line. Test it standalone: `echo '{}' | python3 .claude/statusline.py`.
 

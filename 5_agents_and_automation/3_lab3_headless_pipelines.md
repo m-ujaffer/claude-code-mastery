@@ -29,6 +29,7 @@ CI steps and internal tools.
 
 Exit status: `0` on success, non-zero on failure. Always check it **and** `is_error` in the JSON.
 
+> [!NOTE]
 > Headless runs don't show in your status line. Log their `total_cost_usd` yourself.
 
 ## 🛠️ Steps

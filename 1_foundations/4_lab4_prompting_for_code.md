@@ -29,7 +29,9 @@ git status   # start from a clean practice-app (commit Day 3's work first)
 
 **1. The vague attempt.** Start a fresh `claude` session. Type exactly:
 
-> add validation to task titles
+```text
+add validation to task titles
+```
 
 Let it run, approving what it asks. Don't help it. When it's done:
 - run `/cost` and record the cost in your notes under **Vague prompt**
@@ -47,14 +49,16 @@ git stash show -p     # optional: what did the vague attempt actually do?
 **3. The precise attempt.** Start a **new** `claude` session (a fresh session gives a fair cost comparison). Write
 your own prompt using all five parts before you send it. Here's the shape. Don't just copy it; improve it:
 
-> **Goal:** implement TF-102 in @practice-app/ISSUES.md (title validation).
-> **Context:** request models are in @practice-app/src/taskforge/models.py (TaskCreate, TaskUpdate).
-> **Constraints:** use a Pydantic field validator shared by both models; trimming happens
-> before the length check; don't touch the repository layer.
-> **Verification:** first add API tests to practice-app/tests/test_tasks_api.py for blank,
-> whitespace-only, 200 and 201 characters, trimming, and PATCH. Run them, see them fail, implement,
-> then run `uv run pytest -q`.
-> **Output:** a short summary of what changed and the final test result.
+```text
+Goal: implement TF-102 in @practice-app/ISSUES.md (title validation).
+Context: request models are in @practice-app/src/taskforge/models.py (TaskCreate, TaskUpdate).
+Constraints: use a Pydantic field validator shared by both models; trimming happens
+before the length check; don't touch the repository layer.
+Verification: first add API tests to practice-app/tests/test_tasks_api.py for blank,
+whitespace-only, 200 and 201 characters, trimming, and PATCH. Run them, see them fail, implement,
+then run `uv run pytest -q`.
+Output: a short summary of what changed and the final test result.
+```
 
 Record the cost and the labcheck result under **Precise prompt**.
 

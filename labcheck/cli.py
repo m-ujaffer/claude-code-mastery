@@ -148,6 +148,22 @@ def cmd_doctor(args, root: Path) -> int:
     return 0 if ok else 1
 
 
+ALERT = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$")
+
+
+def _plain_blockquotes(text: str) -> list[int]:
+    """Line numbers where a blockquote starts that is not a GitHub alert (outside code fences)."""
+    found, in_fence, in_quote = [], False, False
+    for n, line in enumerate(text.split("\n"), 1):
+        if line.startswith("```"):
+            in_fence = not in_fence
+        quoted = line.startswith(">") and not in_fence
+        if quoted and not in_quote and not ALERT.match(line):
+            found.append(n)
+        in_quote = quoted
+    return found
+
+
 def cmd_lint_labs(args, root: Path) -> int:
     """Instructor tool: every lab file follows the template."""
     required = ["## 🎯 Goal", "## 💰 Budget", "## ✅ Checkpoint", "## 🚀 Stretch", "## 💼 Commercial application",
@@ -160,9 +176,13 @@ def cmd_lint_labs(args, root: Path) -> int:
             missing.append("## 📤 Push your progress (with git push)")
         lab_ids = re.findall(r"labcheck (w\dd\d+)", text)
         unknown = [i for i in lab_ids if i not in LABS]
-        if missing or unknown:
+        quotes = _plain_blockquotes(text)
+        if missing or unknown or quotes:
             bad += 1
             print(f"✘ {f.relative_to(root)} missing={missing} unknown_labs={unknown}")
+            for n in quotes:
+                print(f"    line {n}: plain blockquote. Put prompts in a ```text code block "
+                      f"(so they get a copy button), or start a note with > [!NOTE]")
     print("lab files OK" if not bad else f"{bad} lab file(s) need fixing")
     return 1 if bad else 0
 

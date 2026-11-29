@@ -37,7 +37,9 @@ you've typed anything? (System prompt, tools, memory files…) Note the number.
 
 **2. Bloat it on purpose.** Ask:
 
-> Read every file in practice-app/src/taskforge and practice-app/tests and summarise each in one line.
+```text
+Read every file in practice-app/src/taskforge and practice-app/tests and summarise each in one line.
+```
 
 Run `/context` again. Write the size in your notes under **before /compact**.
 

@@ -40,11 +40,13 @@ tests, *before* you write code.
 these sections: **Problem**, **Pattern**, **Components**, **Guardrails**, **Cost estimate**, **Failure modes**,
 **Human in the loop**. Under **Pattern**, name the rung and say why the rung *below* isn't enough.
 
-**3. Get an adversarial review.**
+**3. Get an adversarial review.** In Claude:
 
-> Review @docs/architecture/capstone-design.md as a principal engineer who is sceptical of over-engineered
-> agent systems. Challenge the pattern choice (could a simpler rung work?), find missing guardrails and failure
-> modes, and sanity-check the cost estimate. Be concrete and brief. Do not rewrite the document.
+```text
+Review @docs/architecture/capstone-design.md as a principal engineer who is sceptical of over-engineered
+agent systems. Challenge the pattern choice (could a simpler rung work?), find missing guardrails and failure
+modes, and sanity-check the cost estimate. Be concrete and brief. Do not rewrite the document.
+```
 
 **4. Revise** the document by hand. Keep a short **Decision log** at the bottom: what you changed and why.
 
