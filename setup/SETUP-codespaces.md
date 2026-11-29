@@ -25,6 +25,8 @@ end of every day. That's how your instructor follows your progress.
 
 > Never push to `main`. It's everyone's starting point, and it's usually protected so you can't.
 
+<a id="step-2"></a>
+
 ## Step 2: Store your API key as a Codespaces secret
 
 Codespaces secrets are encrypted and injected as environment variables, so your key
@@ -47,6 +49,12 @@ never touches the repository.
    **Claude Code**, then runs `.devcontainer/post-create.sh`.
 3. When the terminal shows **"All set!"**, you're ready.
 
+> **Downloads timing out?** Some Codespaces can't download packages with `uv`, even though the network
+> works. The setup script detects this and installs with `pip` instead, so you may see
+> **"Falling back to pip"** before "All set!". That's fine, and nothing else changes for you.
+> If you missed the setup output, or `uv` commands time out later, see
+> [If package downloads fail](#if-package-downloads-fail) below.
+
 ## Step 4: Check everything works (free)
 
 In the Codespace terminal:
@@ -56,6 +64,30 @@ uv run labcheck doctor
 ```
 
 Every line should show a green ✔. If one doesn't, see [troubleshooting.md](troubleshooting.md).
+
+### If package downloads fail
+
+If `uv run labcheck doctor` (or any `uv` command) fails with `Failed to download …` or
+`operation timed out`, install the course packages with pip instead. Run this from the repo root:
+
+```bash
+bash scripts/pip_fallback.sh
+```
+
+Then, in the same terminal:
+
+```bash
+export UV_NO_SYNC=1
+uv run labcheck doctor
+```
+
+- `pip_fallback.sh` installs exactly the versions the course pins, including the Week 4 and Week 6 packages.
+- `UV_NO_SYNC=1` tells `uv run` to use what pip installed instead of downloading again. The script adds it
+  to `~/.bashrc`, so new terminals get it automatically. You only type the `export` in this terminal.
+- From now on, skip any `uv sync` line in a lab: your packages are already installed.
+
+If pip fails too, the Codespace has no connection to PyPI. Run `bash scripts/netcheck.sh` and follow its
+verdict, or see [troubleshooting.md](troubleshooting.md#download-timeout).
 
 ## Step 5: Start Claude Code for the first time
 

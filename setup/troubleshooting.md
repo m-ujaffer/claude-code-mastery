@@ -2,7 +2,9 @@
 
 Start with `uv run labcheck doctor`. It checks most of the things below.
 
-## `Failed to download …` / `operation timed out` during `uv sync` or `uv run` {#download-timeout}
+<a id="download-timeout"></a>
+
+## `Failed to download …` / `operation timed out` during `uv sync` or `uv run`
 
 `client error (Connect) … operation timed out` means uv couldn't open a connection to PyPI
 (`files.pythonhosted.org`). In some Codespaces this happens **only with uv**: `curl` and `pip` connect fine,
@@ -42,7 +44,9 @@ The setup script runs this for you. If it didn't finish, run it before Week 4. `
 removes those packages again, so when you sync by hand, add `--all-groups`. If you installed with
 `scripts/pip_fallback.sh`, the Week 4 and 6 packages are already included and you can skip `uv sync`.
 
-## `claude: command not found` {#claude-not-found}
+<a id="claude-not-found"></a>
+
+## `claude: command not found`
 
 The devcontainer feature didn't finish. Try, in order:
 1. Open a **new terminal** (the PATH may only be updated in new shells).
